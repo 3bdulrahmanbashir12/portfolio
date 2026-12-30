@@ -45,8 +45,8 @@ img{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 ::selection{background:var(--ink);color:var(--bg)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
-.sk{position:absolute;inset-inline-start:-9999px}
-.sk:focus{inset-inline-start:14px;top:12px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}
+.sk{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.sk:focus{position:fixed;inset-inline-start:14px;top:12px;width:auto;height:auto;margin:0;padding:10px 16px;overflow:visible;clip:auto;clip-path:none;z-index:200;background:var(--ink);color:var(--bg);border-radius:10px}
 .wrap{width:min(1380px,100% - 44px);margin-inline:auto}
 .sec{padding:70px 0;border-top:1px solid var(--line2);position:relative}
 .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
@@ -400,6 +400,52 @@ h1{font-size:clamp(34px,4.35vw,58px);font-weight:900;line-height:1.03;letter-spa
 @media(max-width:720px){.cgrid{grid-template-columns:1fr}.cimg{padding:10px}.cimg.z img{width:900px}
   .cfoot .cmeta b{white-space:normal;font-size:11.5px;line-height:1.35}}
 
+/* ---------- reviews ---------- */
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rempty{grid-column:1/-1;justify-self:center;width:min(100%,760px);text-align:center;
+  font-size:13.5px;color:var(--ink2);line-height:1.65;padding:0 4px;margin:0}
+.rempty .rq{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:var(--ink3);opacity:.6;margin-inline-end:5px;vertical-align:-1px}
+.rcard{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;
+  background:var(--glass);border:1px solid var(--line2)}
+.rcard blockquote{font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.rcard blockquote::before{content:"\201C";display:block;font-family:Georgia,serif;font-size:30px;line-height:.6;
+  color:var(--ink3);margin-bottom:6px}
+.rcard figcaption{display:flex;align-items:center;gap:10px;margin-top:auto}
+.ravatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-weight:800;font-size:13px;background:var(--glass3);border:1px solid var(--line2);color:var(--ink)}
+.rcard figcaption b{display:block;font-size:12.5px;font-weight:800}
+.rcard figcaption span{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
+.rstars{display:flex;gap:2px;color:#FFC93C}
+.rstars svg{width:13px;height:13px}
+.rform{margin-top:18px;padding:22px;border-radius:20px;border:1px solid var(--line2);
+  background:radial-gradient(120% 140% at 50% 0%,var(--glass3),transparent 70%),var(--glass2);
+  display:flex;flex-direction:column;gap:14px}
+.rform-t{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.rrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rf{display:flex;flex-direction:column;gap:7px}
+.rf>span{font-size:12px;font-weight:700;color:var(--ink2)}
+.rf input[type=text],.rf textarea{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line2);background:var(--glass2);color:var(--ink);font-family:inherit;
+  font-size:13.5px;line-height:1.5;outline:none;transition:border-color .15s,box-shadow .15s}
+.rf textarea{resize:vertical;min-height:104px}
+.rf input[type=text]:focus,.rf textarea:focus{border-color:var(--line);box-shadow:0 0 0 3px var(--glass3)}
+.rhoney{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;padding:0;margin:0;opacity:0;pointer-events:none;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0}
+.rstarpick{display:flex;gap:7px;direction:ltr;width:max-content}
+.rstarpick .st{width:36px;height:36px;display:grid;place-items:center;padding:0;cursor:pointer;
+  border:1px solid var(--line2);border-radius:11px;background:var(--glass2);color:var(--ink3);transition:.15s}
+.rstarpick .st svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.rstarpick .st:hover{border-color:var(--line);color:var(--ink2)}
+.rstarpick .st.on{color:#FFC93C;border-color:rgba(255,201,60,.5);background:rgba(255,201,60,.10)}
+.rstarpick .st.on svg{fill:currentColor;stroke:none}
+.rerr{font-size:11.5px;color:#FF8A8A;font-weight:700}
+.rfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rnote{font-size:11.5px;color:var(--ink3);line-height:1.55;flex:1 1 240px;max-width:44ch;margin:0}
+.rthanks{margin-top:16px;padding:12px 16px;border-radius:14px;text-align:center;font-size:13px;color:var(--ink);
+  border:1px solid rgba(60,200,120,.35);background:rgba(60,200,120,.10)}
+@media(max-width:980px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.rgrid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}
+  .rform{padding:18px 16px;border-radius:18px}.rfoot .btn{width:100%;justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -559,6 +605,51 @@ h1{font-size:clamp(34px,4.35vw,58px);font-weight:900;line-height:1.03;letter-spa
       </div>
     </div>
     <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow" data-t="navReviews">Reviews</p>
+        <h2 class="t" data-t="revT">What clients say</h2>
+        <p class="lead" data-t="revL">Nothing here yet, and nothing written by me. Real words from real clients only — the first one goes up as soon as it lands.</p>
+      </div>
+    </div>
+    <div class="rgrid" id="revgrid"></div>
+    <form class="rform" id="rform" action="https://formsubmit.co/abdulrahmanbashir501@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New review from the portfolio site">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://appneststore12.github.io/portfolio/?sent=1#reviews">
+      <input type="text" name="_honey" class="rhoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="rform-t" data-t="rvFormT">Leave a review</p>
+      <div class="rrow">
+        <label class="rf"><span data-t="rvName">Your name</span>
+          <input type="text" name="name" required maxlength="60" autocomplete="name" dir="auto"></label>
+        <label class="rf"><span data-t="rvRole">Role or business (optional)</span>
+          <input type="text" name="role" maxlength="60" dir="auto"></label>
+      </div>
+      <div class="rf">
+        <span id="rvRatingLbl" data-t="rvRating">Your rating</span>
+        <div class="rstarpick" id="starpick" role="radiogroup" aria-labelledby="rvRatingLbl">
+          <button type="button" class="st" data-v="1" role="radio" aria-checked="false" aria-label="1 / 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8z"/></svg></button>
+          <button type="button" class="st" data-v="2" role="radio" aria-checked="false" aria-label="2 / 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8z"/></svg></button>
+          <button type="button" class="st" data-v="3" role="radio" aria-checked="false" aria-label="3 / 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8z"/></svg></button>
+          <button type="button" class="st" data-v="4" role="radio" aria-checked="false" aria-label="4 / 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8z"/></svg></button>
+          <button type="button" class="st" data-v="5" role="radio" aria-checked="false" aria-label="5 / 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8z"/></svg></button>
+        </div>
+        <input type="hidden" name="rating" id="ratingval" value="">
+        <span class="rerr" id="rverr" data-t="rvRateNeed" hidden>Pick a star rating first.</span>
+      </div>
+      <label class="rf"><span data-t="rvText">Your review</span>
+        <textarea name="review" rows="4" required maxlength="700" dir="auto"></textarea></label>
+      <div class="rfoot">
+        <button class="btn primary" type="submit"><span data-t="revSend">Send your review</span></button>
+        <p class="rnote" data-t="rvNote">Your review is sent by email, and it goes up here after I read it.</p>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -846,7 +937,14 @@ const TXT={
   sk1:'Languages',sk2:'Apps & engines',sk3:'Web',sk4:'Data & tools',
   navCerts:'Certificates',certsT:'Certified, level by level',
   certsL:'Three JavaScript levels passed in the TOFAS test — the international skills test run by SPRiX with Hiroshima University. Open any certificate to read it in full.',
-  certHint:'Click the image to zoom',certOpen:'Open certificate',certPrev:'Previous',certNext:'Next'},
+  certHint:'Click the image to zoom',certOpen:'Open certificate',certPrev:'Previous',certNext:'Next',
+  navReviews:'Reviews',revT:'What clients say',
+  revL:'Real words from real clients only. Nothing here is written by me.',
+  revEmpty:'No reviews published yet. Be the first.',revSend:'Send your review',
+  rvFormT:'Leave a review',rvName:'Your name',rvRole:'Role or business (optional)',rvRating:'Your rating',rvText:'Your review',
+  rvNote:'Your review is sent by email, and it goes up here after I read it.',
+  rvRateNeed:'Pick a star rating first.',
+  rvThanks:'Thanks — your review is on its way. It goes up here once I have read it.'},
  ar:{name:'عبدالرحمن بشير',hi:'أهلاً، أنا',r1:'مبرمج',r2:'مواقع',r3:'متاجر',r4:'تطبيقات',
   lede:'ببني مواقع ومتاجر إلكترونية وتطبيقات — ٢٢ مشروع حقيقي، من الفكرة للنسخة اللي بتشتغل.',
   ctaWork:'شوف شغلي',ctaContact:'كلمني',myProjects:'مشاريعي',viewAll:'كل المشاريع',
@@ -869,13 +967,29 @@ const TXT={
   sk1:'اللغات',sk2:'التطبيقات والمحركات',sk3:'الويب',sk4:'البيانات والأدوات',
   navCerts:'الشهادات',certsT:'شهادات معتمدة',
   certsL:'تلات مستويات في JavaScript من اختبار TOFAS — الاختبار الدولي اللي بتعمله SPRiX مع جامعة هيروشيما. افتح أي شهادة وتقراها كاملة.',
-  certHint:'اضغط على الصورة تكبّرها',certOpen:'افتح الشهادة',certPrev:'اللي قبلها',certNext:'اللي بعدها'}
+  certHint:'اضغط على الصورة تكبّرها',certOpen:'افتح الشهادة',certPrev:'اللي قبلها',certNext:'اللي بعدها',
+  navReviews:'آراء العملاء',revT:'الناس بتقول إيه',
+  revL:'آراء حقيقية من عملاء حقيقيين بس. مفيش كلام مكتوب من عندي.',
+  revEmpty:'مفيش آراء منشورة لسه. كن أول واحد.',revSend:'ابعت رأيك',
+  rvFormT:'سيب رأيك',rvName:'اسمك',rvRole:'شغلك أو اسم المحل (اختياري)',rvRating:'تقييمك',rvText:'رأيك',
+  rvNote:'رأيك بيوصلني على الإيميل، وبينزل هنا بعد ما أقراه.',
+  rvRateNeed:'اختار تقييم بالنجوم الأول.',
+  rvThanks:'شكرًا — رأيك وصل. هينزل هنا بعد ما أقراه.'}
 };
 const SKILLS=[
  {k:'sk1',v:['JavaScript','Python','C#','Kotlin','Dart','SQL']},
  {k:'sk2',v:['Android','Godot 4','Flutter','Three.js','PeerJS']},
  {k:'sk3',v:['HTML','CSS','GitHub Pages','PWA offline','RTL & LTR']},
  {k:'sk4',v:['SQLite','Git','APK signing','CSV exports']}
+];
+
+/* ---------- reviews (real ones only) ---------- */
+const WA_REVIEW='https://wa.me/201025474780?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A7%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%AA%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D9%8A%D8%A8%20%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84%3A%20';
+const WA_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.4 8.4 0 0 1-12.4 7.4L3.6 20.4l1.6-4.6A8.4 8.4 0 1 1 21 11.6z"/><path d="M8.8 8.2c.3-.6.6-.6.9-.6h.5c.2 0 .4 0 .6.5l.6 1.5c0 .2 0 .4-.1.5l-.5.6c-.1.2-.2.3 0 .6.5.9 1.3 1.6 2.2 2.1.3.2.4.1.6 0l.6-.6c.2-.2.3-.2.5-.1l1.5.7c.2.1.4.2.4.4v.5c0 .4-.2.9-.8 1.2-.5.3-1.2.4-2 .2-1.6-.4-3-1.3-4.2-2.6-.9-1-1.5-2.2-1.7-3.3-.1-.7 0-1.3.3-1.8z"/></svg>';
+/* add a real one like this, inside the brackets:
+   {name:'اسم العميل',role:'صاحب متجر',text:'الكلام اللي قاله',stars:5,date:'2026-12'}
+   stars and date are optional; leave stars out unless the client gave a rating. */
+const REVIEWS=[
 ];
 const BADGES=[['JS','#F7DF1E'],['Py','#4B8BBE'],['C#','#B07CC6'],['Kt','#A97BFF'],['HTML','#E8734A'],['CSS','#5B8DEF'],['3D','var(--ink)']];
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>';
@@ -935,6 +1049,39 @@ function renderCerts(){
       <span class="is">${esc(CERT_ISSUER)}</span></span>
   </button>`).join('');
 }
+function renderReviews(){
+  const el=$('#revgrid');if(!el)return;
+  if(!REVIEWS.length){
+    el.innerHTML=`<p class="rempty"><span class="rq" aria-hidden="true">\u201C</span>${esc(S('revEmpty'))}</p>`;
+    return;
+  }
+  const stars=n=>'<span class="rstars">'+Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" fill="${i<n?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8z"/></svg>`).join('')+'</span>';
+  el.innerHTML=REVIEWS.map(r=>`<figure class="rcard">
+      ${r.stars?stars(Math.max(0,Math.min(5,+r.stars))):''}
+      <blockquote>${esc(r.text)}</blockquote>
+      <figcaption><span class="ravatar">${esc((r.name||'?').trim().charAt(0))}</span>
+        <span><b>${esc(r.name||'')}</b><span>${esc([r.role,r.date].filter(Boolean).join(' \u00b7 '))}</span></span></figcaption>
+    </figure>`).join('');
+}
+function initReviewForm(){
+  const pick=$('#starpick'),val=$('#ratingval'),form=$('#rform');
+  if(!pick||!val||!form)return;
+  const btns=$$('#starpick .st');
+  const paint=v=>{val.value=v;btns.forEach(b=>{const on=+b.dataset.v<=v;
+    b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.v===v))})};
+  const err=$('#rverr');
+  btns.forEach(b=>b.addEventListener('click',()=>{paint(+b.dataset.v);if(err)err.hidden=true}));
+  paint(0);
+  form.addEventListener('submit',e=>{
+    if(!+val.value){e.preventDefault();if(err)err.hidden=false;pick.scrollIntoView({block:'center'});return}
+    if(err)err.hidden=true;
+  });
+  if(/[?&]sent=1(&|#|$)/.test(location.search)){
+    const t=document.createElement('p');t.className='rthanks';t.setAttribute('data-t','rvThanks');
+    t.textContent=S('rvThanks');form.parentNode.insertBefore(t,form);
+    form.reset();paint(0);
+  }
+}
 function renderNums(){
   const apps=P.filter(p=>p.cat==='app').length, games=P.filter(p=>p.cat==='game').length;
   $('#nums').innerHTML=[[P.length,S('projects')],[apps,S('apps')],[games,S('games')]]
@@ -949,7 +1096,8 @@ function applyLang(){
   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(e=>{e.textContent=S(e.dataset.t)});
   $('#lang').textContent=lang==='ar'?'EN':'ع';
-  renderBadges();renderFeat();renderFilters();renderGrid();renderSkills();renderCerts();renderNums();renderMenu();
+  renderBadges();renderFeat();renderFilters();renderGrid();renderSkills();renderCerts();renderReviews();renderNums();renderMenu();
+  if(!initReviewForm.done){initReviewForm();initReviewForm.done=1}
 }
 function openProject(id){
   const p=byId(id);if(!p)return;
